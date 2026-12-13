@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bid Tracker — Tailwind UX Lab</title>
+<script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+<header class="bg-white shadow-sm"><nav class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
+<span class="text-lg font-bold tracking-tight">Bid<span class="text-indigo-600">Tracker</span></span>
+<button class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400">New bid</button></nav></header>
+<main class="mx-auto max-w-6xl px-4 py-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="cards"></main>
+<script>
+const bids=[["Website redesign","Open","₹2.4L"],["Mobile app MVP","Shortlisted","₹6.0L"],["Brand identity","Won","₹1.1L"],["SEO retainer","Open","₹0.8L"],["Dashboard UI","Lost","₹3.2L"],["API integration","Shortlisted","₹4.5L"]];
+const colors={Open:"bg-amber-100 text-amber-800",Shortlisted:"bg-indigo-100 text-indigo-800",Won:"bg-emerald-100 text-emerald-800",Lost:"bg-rose-100 text-rose-800"};
+document.getElementById("cards").innerHTML=bids.map(([t,s,v])=>`
+<article class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-slate-200 transition hover:shadow-md">
+<div class="flex items-start justify-between"><h2 class="font-semibold">${t}</h2>
+<span class="rounded-full px-2.5 py-0.5 text-xs font-medium ${colors[s]}">${s}</span></div>
+<p class="mt-3 text-2xl font-bold">${v}</p>
+<p class="mt-1 text-sm text-slate-500">Responsive Tailwind card · focus states · status colour system</p></article>`).join("");
+</script></body></html>
